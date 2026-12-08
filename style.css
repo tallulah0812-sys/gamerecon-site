@@ -1,0 +1,35 @@
+/* VOICE   work: a research desk's briefing sheet for small game studios, calm and exact
+   IDEA    a Steam review histogram annotated like an analyst's chart: the signals before the score drops
+   PICTURE large SVG histogram (sample data) with community-signal pins weeks ahead of the red week
+   COLOUR  white ground, ink #14161a, deep teal #0b5d63 for positive/brand, signal red #c8402f for the drop, rule grey
+   TYPE    Wanted Sans 800 display + IBM Plex Sans KR text + Galmuri11 pixel labels (the game note)
+   LAYOUT  laptop: title band across the top, histogram full width under it; phone: title, chart, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mute:light-dark(#555c63,#9fb0b5);--teal:light-dark(#0b5d63,#4fb3ba);--teal2:light-dark(#d7eaeb,#163236);--red:light-dark(#c8402f,#ff7a66);--rule:light-dark(#dfe3e6,#24363a);--panel:light-dark(#f4f7f7,#122023)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Wanted Sans Variable","Wanted Sans","IBM Plex Sans KR",sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.2;text-wrap:balance;margin:0}
+a{color:var(--teal)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:1.5px solid var(--teal);font-size:16px;cursor:pointer}
+.btn.fill{background:var(--teal);color:var(--bg)}.btn.line{color:var(--teal);background:transparent}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.draft{background:var(--red);color:#fff;font-size:14px;text-align:center;padding:6px 16px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* nav + footer shared */
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;border-bottom:1px solid var(--rule);padding-block:14px}
+.mark{font-family:"Wanted Sans Variable","Wanted Sans",sans-serif;font-weight:800;letter-spacing:-.02em;font-size:21px;color:var(--ink);text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.mark small{font-family:Galmuri11,monospace;font-weight:400;font-size:12px;letter-spacing:0;color:var(--teal)}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--ink);text-decoration:none;font-size:15px}
+.nav ul a:hover{color:var(--teal)}
+.foot{border-top:1px solid var(--rule);color:var(--mute);font-size:14px;line-height:1.8}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 40px}
+.foot b{color:var(--ink)}
+.blank{background:var(--teal2);color:var(--ink);padding:0 6px;border-radius:3px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:6.5em!important}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-weight:600;color:var(--mute)}}
+.px{font-family:Galmuri11,monospace;font-size:12px;letter-spacing:0;font-weight:400}
+.btn{font-family:"Wanted Sans Variable","Wanted Sans",sans-serif;font-weight:700}

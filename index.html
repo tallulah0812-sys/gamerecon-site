@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임리콘 GameRecon</title>
+<meta name="claude:search" content="게임 개발사를 위한 커뮤니티 시그널 리포트 서비스 GameRecon(게임리콘)의 소개 페이지. Steam 리뷰 히스토그램 예시 차트와 함께 무엇을 읽는지 설명하고, 개발사가 미니 진단을 신청하는 폼과 동의 항목, 자주 묻는 질문, 사업자 정보를 담았다. 랜딩 페이지, 서비스 소개 사이트.">
+<meta name="description" content="Steam 리뷰·토론장, 디시인사이드, 유튜브 반응을 매주 읽고 이번 주에 할 일을 정리하는 게임 커뮤니티 시그널 리포트. 우리 게임 미니 진단을 신청하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<div class="draft">초안: 공개 전 검토용 페이지입니다. 신청 폼은 아직 실제로 접수되지 않습니다.</div>
+
+<header class="band" style="padding-block:0"><nav class="nav wrap" aria-label="주요 메뉴">
+<a class="mark" href="index.html">게임리콘 <small>GameRecon</small></a>
+<ul><li><a href="#read">무엇을 읽나</a></li><li><a href="#report">리포트</a></li><li><a href="#apply">미니 진단</a></li><li><a href="guide.html">셀프 진단 가이드</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul>
+</nav></header>
+
+<style>
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.1}
+.hero p{font-size:17px;color:var(--mute);margin:0 0 18px;max-width:34em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px}
+.chart{margin-top:28px;border-top:2px solid var(--ink);padding-top:12px}
+.chart .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:14px;color:var(--mute)}
+.chart .cap b{color:var(--ink);font-weight:600}
+.fig{position:relative;height:clamp(300px,34vw,420px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Galmuri11,monospace;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:6px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media(max-width:760px){.hero .top{grid-template-columns:1fr}}
+</style>
+<section class="band hero"><div class="wrap">
+<div class="top">
+<h1>리뷰 점수가 떨어지기 전에, 커뮤니티는 먼저 말합니다</h1>
+<div>
+<p>게임리콘은 Steam 리뷰·토론장, 디시인사이드, 유튜브 반응을 매주 읽고 출시 전후 게임팀이 이번 주에 무엇을 확인해야 하는지 정리합니다.</p>
+<div class="acts"><a class="btn fill" href="#apply">우리 게임 미니 진단 신청</a><a class="btn line" href="guide.html">셀프 진단 가이드 읽기</a></div>
+</div>
+</div>
+<div class="chart">
+<div class="cap"><span><b>주간 Steam 리뷰 수와 커뮤니티 신호</b> · 막대 위는 추천, 아래는 비추천</span><span class="px">예시 그림 · 가상 데이터</span></div>
+<div class="fig"><svg id="hist" role="img" aria-label="16주간 주간 리뷰 막대 그래프. 11주차에 비추천이 급증하기 2~4주 전에 토론장과 갤러리에서 같은 불만이 반복된 신호가 표시되어 있다."></svg></div>
+<div class="key"><span><i style="background:var(--teal)"></i>추천 리뷰</span><span><i style="background:var(--red)"></i>비추천 리뷰</span><span><i style="background:var(--ink);border-radius:50%"></i>커뮤니티 신호</span></div>
+</div>
+</div></section>
+
+<style>
+.read h2,.report h2,.apply h2,.faq h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+.lede{color:var(--mute);max-width:40em;margin:0 0 24px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;border-top:1px solid var(--rule)}
+.ch div{padding:18px 20px 18px 0;border-bottom:1px solid var(--rule)}
+.ch h3{font-size:19px;margin-bottom:6px}
+.ch p{margin:0;font-size:15px;color:var(--mute)}
+.ch .tag{font-family:Galmuri11,monospace;font-size:12px;color:var(--teal);display:block;margin-bottom:6px}
+</style>
+<section class="band read" id="read"><div class="wrap">
+<h2>채널마다 다른 이야기를 합니다</h2>
+<p class="lede">같은 게임도 Steam에서는 운영과 정책에, 국내 갤러리에서는 밸런스와 캐릭터에 반응합니다. 셋은 모순이 아니라 서로 다른 층위의 신호라서, 한곳만 보면 절반만 보게 됩니다.</p>
+<div class="ch">
+<div><span class="tag">Steam 리뷰</span><h3>점수보다 건수·언어·날짜</h3><p>언어별 점수 차이, 급변이 시작된 주, 오프토픽 여부를 나눠 봅니다.</p></div>
+<div><span class="tag">Steam 토론장</span><h3>반복되는 주제</h3><p>최근 글을 주제별로 세고, 같은 불만이 며칠째 이어지는지 확인합니다.</p></div>
+<div><span class="tag">디시인사이드</span><h3>국내 코어 유저의 목소리</h3><p>테스트를 직접 해 본 유저의 게임 내부 비판과 제안을 읽습니다.</p></div>
+<div><span class="tag">유튜브·경쟁작</span><h3>누적이 아니라 증가분</h3><p>이번 주에 뜬 영상과 경쟁작 동향을 주간 증가분 기준으로 봅니다.</p></div>
+</div>
+</div></section>
+
+<style>
+.report{background:var(--panel)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
+.secs{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--rule)}
+.secs li{counter-increment:s;display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--rule)}
+.secs li::before{content:counter(s);font-family:Galmuri11,monospace;font-size:12px;color:var(--teal);font-weight:600}
+.secs li span{color:var(--mute);font-size:15px;display:block}
+.rules h3{font-size:19px;margin:0 0 8px}
+.rules p{margin:0 0 18px;color:var(--mute)}
+@media(max-width:760px){.rgrid{grid-template-columns:1fr}}
+</style>
+<section class="band report" id="report"><div class="wrap">
+<h2>월요일 아침에 읽는 한 부의 리포트</h2>
+<p class="lede">데이터를 나열하지 않습니다. 앞쪽 일곱 섹션은 훑어보는 표, 마지막 섹션만 읽는 분석입니다.</p>
+<div class="rgrid">
+<ol class="secs">
+<li><div>요약<span>이번 주 데이터 규모, 주요 이슈, 긍정 신호</span></div></li>
+<li><div>주제별 담론 추이<span>채널별 건수와 부정·경고·기회 신호</span></div></li>
+<li><div>감성 비중<span>추천과 비추천, 언어별 차이</span></div></li>
+<li><div>핵심 스레드<span>여러 채널에서 고른 대표 글</span></div></li>
+<li><div>공식 채널 뷰어십<span>영상별 주간 증가분</span></div></li>
+<li><div>경쟁작 레이더<span>같은 장르의 이번 주 움직임</span></div></li>
+<li><div>권장 액션<span>우선순위, 근거, 긴급도</span></div></li>
+<li><div>분석과 인사이트<span>무엇을 어떻게 읽었는지, 한계까지</span></div></li>
+</ol>
+<div class="rules">
+<h3>사실과 해석을 나눕니다</h3>
+<p>"유저가 떠났다"는 해석이고, "비추천의 40%가 같은 이유를 댔다"까지가 사실입니다. 리포트는 둘을 구분해 적습니다.</p>
+<h3>한계를 리포트 안에 적습니다</h3>
+<p>토론장과 갤러리에 글을 쓰는 사람은 소수의 적극층입니다. 그래서 내부 지표와 함께 볼 지점을 같이 표시합니다.</p>
+<h3>공개 데이터만 씁니다</h3>
+<p>누구나 볼 수 있는 리뷰, 게시글, 영상만 수집합니다. 게임사 내부 자료는 요청하지 않습니다.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.apply .grid{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:24px 56px;align-items:start}
+.what{border-top:2px solid var(--ink);padding-top:14px}
+.what h3{font-size:19px;margin:0 0 8px}
+.what ul{margin:0 0 18px;padding-left:1.1em;color:var(--mute)}
+.what li{margin-bottom:4px}
+form{display:grid;gap:14px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:clamp(18px,3vw,28px)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label.f{display:grid;gap:4px;font-size:15px;font-weight:600}
+label.f em{font-style:normal;color:var(--red)}
+label.f small{font-weight:400;color:var(--mute);font-size:13px}
+input[type=text],input[type=email],input[type=date],textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:88px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font-weight:600;font-size:15px;margin-bottom:6px}
+.agree{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.agree input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal)}
+details{font-size:14px;color:var(--mute);margin:2px 0 0 32px}
+details summary{cursor:pointer;color:var(--teal)}
+details table{border-collapse:collapse;margin-top:6px;width:100%}
+details td,details th{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+.note{font-size:14px;color:var(--mute);margin:0}
+#msg{font-size:15px;margin:0;min-height:1.5em}
+#msg.err{color:var(--red)}#msg.ok{color:var(--teal);font-weight:600}
+@media(max-width:860px){.apply .grid{grid-template-columns:1fr}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+</style>
+<section class="band apply" id="apply"><div class="wrap">
+<h2>우리 게임 미니 진단 신청</h2>
+<p class="lede">Steam 페이지가 있는 게임이라면 출시 전이든 후든 신청할 수 있습니다. 비용은 없습니다.</p>
+<div class="grid">
+<div class="what">
+<h3>받으시는 것</h3>
+<ul>
+<li>2쪽 PDF 한 부, 신청일로부터 7일 안에 신청하신 이메일로 보내 드립니다</li>
+<li>Steam 리뷰를 언어·시점별로 나눈 표와 토론장 최근 글의 주제 분포</li>
+<li>이번 주에 확인해 볼 만한 신호 세 가지와 근거 글</li>
+</ul>
+<h3>먼저 알려 드릴 것</h3>
+<ul>
+<li>한 달에 처리할 수 있는 수량이 정해져 있어, 넘치면 다음 달 초부터 순서대로 진행합니다</li>
+<li>출시 60일 전부터 출시 90일 후 사이의 게임을 먼저 진행합니다</li>
+<li>진단 결과와 게임명은 외부에 공개하지 않습니다</li>
+<li>결과 메일에는 진단 내용만 담고, 서비스 안내는 광고 수신에 따로 동의하신 분께만 보냅니다</li>
+</ul>
+</div>
+
+<form id="f" novalidate>
+<div class="row2">
+<label class="f" for="nm">이름 <em>필수</em><input id="nm" type="text" autocomplete="name" required></label>
+<label class="f" for="co">회사 또는 팀명 <em>필수</em><input id="co" type="text" autocomplete="organization" required></label>
+</div>
+<div class="row2">
+<label class="f" for="rl">직책 <small>선택</small><input id="rl" type="text" autocomplete="organization-title"></label>
+<label class="f" for="em">이메일 <em>필수</em><input id="em" type="email" autocomplete="email" required></label>
+</div>
+<label class="f" for="app">Steam 스토어 주소 또는 앱 ID <em>필수</em><input id="app" type="text" placeholder="store.steampowered.com/app/… 또는 숫자 ID" required></label>
+<div class="row2">
+<label class="f" for="dt">출시일 또는 출시 예정일 <small>선택</small><input id="dt" type="date"></label>
+<span></span>
+</div>
+<label class="f" for="q">특히 궁금한 점 <small>선택</small><textarea id="q" placeholder="예: 최근 2주 동안 한국어 리뷰만 점수가 낮은 이유"></textarea></label>
+
+<fieldset>
+<legend>동의 항목</legend>
+<label class="agree" for="c1"><input id="c1" type="checkbox" required><span><b>[필수] 개인정보 수집·이용 동의 (진단 결과 회신)</b></span></label>
+<details><summary>내용 보기</summary>
+<table><tr><th>수집 항목</th><td>이름, 회사 또는 팀명, 이메일, Steam 스토어 주소 또는 앱 ID (선택: 직책, 출시일, 문의 내용)</td></tr>
+<tr><th>목적</th><td>신청하신 게임 1종에 대한 미니 진단 1회 작성과 결과 회신, 신청 관련 문의 응대</td></tr>
+<tr><th>보유 기간</th><td>신청일로부터 1년. 그 전에 삭제를 요청하시면 바로 파기합니다</td></tr></table>
+동의를 거부하실 수 있으나, 거부하시면 진단 결과를 보내 드릴 수 없습니다.</details>
+
+<label class="agree" for="c2"><input id="c2" type="checkbox"><span><b>[선택] 마케팅 목적 개인정보 수집·이용 동의</b></span></label>
+<details><summary>내용 보기</summary>
+<table><tr><th>수집 항목</th><td>이름, 회사 또는 팀명, 이메일</td></tr>
+<tr><th>목적</th><td>GameRecon 서비스와 요금 안내, 신규 리포트·이벤트 안내</td></tr>
+<tr><th>보유 기간</th><td>동의를 철회하실 때까지</td></tr></table>
+동의하지 않으셔도 진단은 똑같이 받으실 수 있습니다.</details>
+
+<label class="agree" for="c3"><input id="c3" type="checkbox"><span><b>[선택] 광고성 정보 수신 동의 (전송 매체: 이메일)</b></span></label>
+<details><summary>내용 보기</summary>
+GameRecon의 서비스·요금·이벤트 안내 등 광고성 정보를 이메일로 받습니다. 동의하지 않으셔도 진단은 똑같이 받으실 수 있으며, 동의 후에도 언제든 메일 하단 링크나 contact@gamerecon.io로 수신을 거부하실 수 있습니다. 동의 처리 결과는 14일 안에 이메일로 알려 드립니다.</details>
+</fieldset>
+
+<p class="note">선택 항목에 동의하지 않아도 진단 결과는 똑같이 보내 드립니다.</p>
+<button class="btn fill" type="submit" style="justify-self:start">미니 진단 신청하기</button>
+<p id="msg" role="status" aria-live="polite"></p>
+</form>
+</div>
+</div></section>
+
+<style>
+.faq .list{border-top:1px solid var(--rule);max-width:860px}
+.faq details{margin:0;border-bottom:1px solid var(--rule);font-size:16px;color:var(--ink)}
+.faq summary{padding:16px 0;font-weight:600;color:var(--ink);list-style-position:outside}
+.faq details p{margin:0 0 16px;color:var(--mute)}
+</style>
+<section class="band faq" id="faq"><div class="wrap">
+<h2>자주 묻는 질문</h2>
+<div class="list">
+<details><summary>정말 비용이 없나요?</summary><p>네. 미니 진단은 무료이고, 진단을 받았다고 유료 서비스로 이어지지 않습니다. 정기 리포트가 필요하시면 그때 따로 상의합니다.</p></details>
+<details><summary>어떤 데이터를 보나요?</summary><p>Steam 리뷰와 토론장, 디시인사이드 갤러리, 유튜브처럼 누구나 볼 수 있는 공개 데이터만 봅니다. 미니 진단은 Steam 리뷰와 토론장을 중심으로 합니다.</p></details>
+<details><summary>게임사 내부 자료나 계정 접근이 필요한가요?</summary><p>필요하지 않습니다. 스토어 주소만 있으면 됩니다.</p></details>
+<details><summary>진단 결과를 다른 곳에 공개하나요?</summary><p>하지 않습니다. 결과는 신청하신 분께만 보내고, 게임명이 드러나는 사례로 쓰지 않습니다. 공개 사례로 쓰고 싶을 때는 따로 여쭙고, 동의하신 경우에만 씁니다.</p></details>
+<details><summary>신청하면 영업 연락이 오나요?</summary><p>결과 회신 한 번이 전부입니다. 서비스 안내는 광고성 정보 수신에 따로 동의하신 경우에만 이메일로 보내 드립니다.</p></details>
+<details><summary>미출시 게임도 되나요?</summary><p>됩니다. 리뷰가 없으면 토론장과 커뮤니티 글을 중심으로 출시 전 분위기를 읽습니다.</p></details>
+</div>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+<div><b>GameRecon (게임리콘)</b><br>게임 커뮤니티 시그널 리포트<br>문의 contact@gamerecon.io</div>
+<div>대표 이재혁<br>서울특별시 동작구 여의대방로62길 14<br>사업자등록번호 <span class="blank">공개 전 기재</span></div>
+<div><a href="privacy.html"><b>개인정보 처리방침</b></a><br><a href="guide.html">셀프 진단 가이드</a><br>© 2026 GameRecon</div>
+</div></footer>
+
+<script>
+{
+const s=document.getElementById('hist');
+const pos=[38,42,40,45,47,44,48,46,41,39,22,25,31,36,40,43];
+const neg=[4,5,4,6,5,6,7,9,12,15,58,41,24,14,9,7];
+const sig=[{w:6,t:'토론장: 같은 크래시 글 반복',s:'토론장 크래시 반복'},{w:7,t:'갤러리: 패치 후 밸런스 불만',s:'갤러리 밸런스 불만'},{w:8,t:'공식 소식 3주째 없음',s:'공식 소식 공백'}];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+const small=W<560,mL=small?8:16,mR=small?8:16,mT=small?92:70,mB=34;
+const n=pos.length,bw=(W-mL-mR)/n,mx=Math.max(...pos),mn=Math.max(...neg);
+const plot=H-mT-mB,zero=mT+plot*mx/(mx+mn),sc=plot/(mx+mn);
+let o='';
+o+=`<line x1="${mL}" x2="${W-mR}" y1="${zero}" y2="${zero}" stroke="var(--ink)" stroke-width="1"/>`;
+pos.forEach((v,i)=>{const x=mL+i*bw+bw*.14,w=bw*.72;o+=`<rect x="${x}" y="${zero-v*sc}" width="${w}" height="${v*sc}" fill="var(--teal)" rx="1.5"/>`;const nv=neg[i];o+=`<rect x="${x}" y="${zero}" width="${w}" height="${nv*sc}" fill="var(--red)" rx="1.5" opacity="${i===10?1:.75}"/>`;if(!small||i%2===0)o+=`<text x="${x+w/2}" y="${H-12}" text-anchor="middle" font-size="12" fill="var(--mute)">${i+1}주</text>`;});
+const sx=w=>mL+w*bw+bw/2;
+const spikeX=sx(10),spikeY=zero+neg[10]*sc;
+o+=`<text x="${spikeX+(small?-6:bw*.6)}" y="${Math.min(spikeY-8,H-mB-6)}" text-anchor="${small?'end':'start'}" font-size="12" fill="var(--red)">11주차 비추천 급증</text>`;
+sig.forEach((g,k)=>{const x=sx(g.w),top=zero-pos[g.w]*sc,ly=(small?16:14)+k*(small?26:20);
+o+=`<line x1="${x}" x2="${x}" y1="${ly+6}" y2="${top-4}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 3"/>`;
+o+=`<circle cx="${x}" cy="${ly}" r="5" fill="var(--ink)"/>`;
+const right=x<W*.55;o+=`<text x="${right?x+10:x-10}" y="${ly+5}" text-anchor="${right?'start':'end'}" font-size="12" fill="var(--ink)">${small?g.s:g.t}</text>`;});
+s.innerHTML=o;};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const f=document.getElementById('f'),msg=document.getElementById('msg');
+f.addEventListener('submit',e=>{e.preventDefault();
+const need=['nm','co','em','app'].filter(id=>!document.getElementById(id).value.trim());
+const mail=document.getElementById('em').value.trim();
+if(need.length){msg.className='err';msg.textContent='필수 항목을 모두 적어 주세요.';document.getElementById(need[0]).focus();return;}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){msg.className='err';msg.textContent='이메일 주소를 다시 확인해 주세요.';document.getElementById('em').focus();return;}
+if(!document.getElementById('c1').checked){msg.className='err';msg.textContent='진단 결과를 보내 드리려면 필수 동의 항목에 체크해 주세요.';document.getElementById('c1').focus();return;}
+msg.className='ok';msg.textContent='초안 페이지라 실제로 접수되지는 않았습니다. 공개 시에는 여기서 신청이 접수되고 7일 안에 결과를 보내 드린다는 안내가 나옵니다.';});
+}
+</script>
+</body>
+</html>
