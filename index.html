@@ -13,7 +13,6 @@
 <link href="style.css" rel="stylesheet">
 </head>
 <body>
-<div class="draft">초안: 공개 전 검토용 페이지입니다. 신청 폼은 아직 실제로 접수되지 않습니다.</div>
 
 <header class="band" style="padding-block:0"><nav class="nav wrap" aria-label="주요 메뉴">
 <a class="mark" href="index.html">게임리콘 <small>GameRecon</small></a>
@@ -253,7 +252,16 @@ const mail=document.getElementById('em').value.trim();
 if(need.length){msg.className='err';msg.textContent='필수 항목을 모두 적어 주세요.';document.getElementById(need[0]).focus();return;}
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){msg.className='err';msg.textContent='이메일 주소를 다시 확인해 주세요.';document.getElementById('em').focus();return;}
 if(!document.getElementById('c1').checked){msg.className='err';msg.textContent='진단 결과를 보내 드리려면 필수 동의 항목에 체크해 주세요.';document.getElementById('c1').focus();return;}
-msg.className='ok';msg.textContent='초안 페이지라 실제로 접수되지는 않았습니다. 공개 시에는 여기서 신청이 접수되고 7일 안에 결과를 보내 드린다는 안내가 나옵니다.';});
+const btn=f.querySelector('button[type=submit]');btn.disabled=true;msg.className='';msg.textContent='보내는 중…';
+const E={nm:'entry.362403255',co:'entry.1699702429',em:'entry.931759211',app:'entry.449033909',rl:'entry.611772587',dt:'entry.867303106',q:'entry.2076930020'};
+const d=new URLSearchParams();for(const k in E){const v=document.getElementById(k).value.trim();if(v)d.append(E[k],v);}
+d.append('entry.159826341','동의합니다');
+if(document.getElementById('c2').checked)d.append('entry.687496847','동의합니다');
+if(document.getElementById('c3').checked)d.append('entry.1794421627','동의합니다');
+fetch('https://docs.google.com/forms/d/e/1FAIpQLSeWP4xh5OsShCVKX9vgzFCnS2QWDzq5zhRpFuhCfzF-wgft_g/formResponse',{method:'POST',mode:'no-cors',body:d})
+.then(()=>{f.reset();msg.className='ok';msg.textContent='신청이 접수됐습니다. 7일 안에 적어 주신 이메일로 진단 결과를 보내 드립니다.';})
+.catch(()=>{msg.className='err';msg.textContent='전송에 실패했습니다. 잠시 후 다시 시도하시거나 contact@gamerecon.io로 알려 주세요.';})
+.finally(()=>{btn.disabled=false;});});
 }
 </script>
 </body>
